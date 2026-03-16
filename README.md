@@ -1,6 +1,6 @@
 <div align="center">
 
-⚡ ULTRON
+⚡ Gwen-AI
 
 The Next-Gen Agentic AI Assistant
 
