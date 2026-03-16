@@ -9,6 +9,7 @@ server/node_modules
 client/node_modules
 fastapi-backend/venv
 fastapi-backend/__pycache__
+node
 
 # Ignore build artifacts
 client/dist
