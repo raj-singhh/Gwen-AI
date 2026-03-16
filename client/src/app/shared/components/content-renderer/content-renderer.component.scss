@@ -1,0 +1,412 @@
+/* FIX: Replaced .sender-prose with this style
+      for simple user text.
+    */
+.user-text-simple {
+    margin: 0;
+    padding: 0;
+    white-space: pre-wrap;
+    word-break: break-word;
+}
+
+/* --- NEW STYLES for Truncation --- */
+
+.truncate-lines {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 10;
+    overflow: hidden;
+}
+
+.expand-button {
+    background: none;
+    border: none;
+    color: #8b5cf6;
+    cursor: pointer;
+    font-weight: 500;
+    padding: 4px 0;
+    margin-top: 4px; /* MODIFIED: Reduced from 8px */
+}
+.expand-button:hover {
+    text-decoration: underline;
+}
+
+.expand-button.dark-mode {
+    color: #a78bfa;
+}
+
+/* --- END NEW STYLES --- */
+
+:host ::ng-deep .dark-prose {
+    code {
+        background-color: #132a39 !important;
+    }
+
+    a {
+    color: #60a5fa;
+    &:hover {
+      color: #93c5fd;
+    }
+  }
+}
+
+code::-webkit-scrollbar {
+    display: none !important;
+}
+
+:host ::ng-deep .prose {
+    /* MODIFIED: Standardized root line-height and margin */
+    margin: 0;
+    word-break: break-word;
+
+    /* Inner prose container (if nested) */
+    .prose {
+        margin: 0;
+        word-break: break-word;
+    }
+
+    /* HEADINGS */
+    h1,
+    h2,
+    h3,
+    h4,
+    h5,
+    h6 {
+        margin-top: 0.5em; /* Added slight top space for separation */
+        margin-bottom: 0.25em;
+        font-weight: 600;
+    }
+    h1 {
+        font-size: 1.25rem;
+    }
+    h2 {
+        font-size: 1.15rem;
+    }
+    h3 {
+        font-size: 1.05rem;
+    }
+
+    /* PARAGRAPHS */
+    p {
+        margin-bottom: 0.5em; /* Optimized for reading */
+    }
+    /* Remove bottom margin from the last paragraph to avoid extra bubble space */
+    p:last-child {
+        margin-bottom: 0;
+    }
+
+    /* Links */
+    a {
+        color: #2563eb;
+        text-decoration: underline;
+        /* Ensure links break if they are too long */
+        word-break: break-all;
+
+        &:hover {
+            color: #1d4ed8;
+        }
+    }
+
+    /* LISTS & NESTING FIX */
+    ul,
+    ol {
+        margin-left: 1.25em;
+        margin-bottom: 0.5em;
+        list-style-position: outside;
+
+        /* Deep Nesting Reset: Fixes gaps when ul/ol is inside an li */
+        ul,
+        ol {
+            margin-left: 1.25em; /* Keep indentation */
+            margin-bottom: 0; /* Remove extra bottom space */
+            margin-top: 0; /* Connect directly to parent li text */
+        }
+    }
+
+    /* Marker Hierarchy */
+    ul {
+        list-style-type: disc;
+    }
+    ul ul {
+        list-style-type: circle;
+    }
+    ul ul ul {
+        list-style-type: square;
+    }
+
+    ol {
+        list-style-type: decimal;
+    }
+    ol ol {
+        list-style-type: lower-alpha;
+    }
+    ol ol ol {
+        list-style-type: lower-roman;
+    }
+
+    li {
+        margin-bottom: 0;
+        padding-left: 0.25em;
+    }
+
+    li > p {
+        margin-bottom: 0.25em; /* Reduce paragraph gap inside list items */
+    }
+
+    li > p:last-child {
+        margin-bottom: 0;
+    }
+
+    /* INLINE CODE */
+    code {
+        background-color: rgba(0, 0, 0, 0.05); /* Subtle bg for light mode */
+        padding: 0.1em 0.3em;
+        border-radius: 4px;
+        font-family: "Menlo", "Monaco", "Courier New", monospace;
+        font-size: 0.85em;
+    }
+
+    /* Dark mode inline code adjustment handled by .dark-prose above */
+
+    /* Custom Components inside prose */
+    :host ::ng-deep app-code-editor-canvas,
+    :host ::ng-deep app-table-template {
+        margin: 0.75rem 0; /* MODIFIED: Reduced margin */
+    }
+}
+
+:host ::ng-deep app-code-editor-canvas,
+:host ::ng-deep app-table-template {
+    margin: 0.75rem 0;
+}
+
+/* ---------------------------------------------------------
+       TIWARI JI: CUSTOM SYNTAX HIGHLIGHTING STYLES
+   --------------------------------------------------------- */
+
+/* 1. Dark Theme */
+
+pre,
+.code-header {
+    background: var(--mat-menu-container-color);
+}
+
+.code-header{
+    position: sticky;
+    top: -22px;
+    z-index: 1;
+    border-top-left-radius: 8px;
+    border-top-right-radius: 8px;
+}
+
+.code-wrapper {
+    position: relative;
+}
+
+.code-body{
+    border-bottom-left-radius: 8px;
+    border-bottom-right-radius: 8px;
+}
+
+
+:host ::ng-deep code.dark-theme {
+    background: var(--mat-menu-container-color) !important;
+    color: #abb2bf;
+}
+
+:host ::ng-deep code.dark-theme .hljs-comment,
+:host ::ng-deep code.dark-theme .hljs-quote {
+    color: #5c6370;
+    font-style: italic;
+}
+
+:host ::ng-deep code.dark-theme .hljs-doctag,
+:host ::ng-deep code.dark-theme .hljs-keyword,
+:host ::ng-deep code.dark-theme .hljs-formula {
+    color: #c678dd;
+}
+
+:host ::ng-deep code.dark-theme .hljs-section,
+:host ::ng-deep code.dark-theme .hljs-name,
+:host ::ng-deep code.dark-theme .hljs-selector-tag,
+:host ::ng-deep code.dark-theme .hljs-deletion,
+:host ::ng-deep code.dark-theme .hljs-subst {
+    color: #e06c75;
+}
+
+:host ::ng-deep code.dark-theme .hljs-literal {
+    color: #56b6c2;
+}
+
+:host ::ng-deep code.dark-theme .hljs-string,
+:host ::ng-deep code.dark-theme .hljs-regexp,
+:host ::ng-deep code.dark-theme .hljs-addition,
+:host ::ng-deep code.dark-theme .hljs-attribute,
+:host ::ng-deep code.dark-theme .hljs-meta-string {
+    color: #98c379;
+}
+
+:host ::ng-deep code.dark-theme .hljs-built_in,
+:host ::ng-deep code.dark-theme .hljs-class .hljs-title {
+    color: #e6c07b;
+}
+
+:host ::ng-deep code.dark-theme .hljs-attr,
+:host ::ng-deep code.dark-theme .hljs-variable,
+:host ::ng-deep code.dark-theme .hljs-template-variable,
+:host ::ng-deep code.dark-theme .hljs-type,
+:host ::ng-deep code.dark-theme .hljs-selector-class,
+:host ::ng-deep code.dark-theme .hljs-selector-attr,
+:host ::ng-deep code.dark-theme .hljs-selector-pseudo,
+:host ::ng-deep code.dark-theme .hljs-number {
+    color: #d19a66;
+}
+
+:host ::ng-deep code.dark-theme .hljs-symbol,
+:host ::ng-deep code.dark-theme .hljs-bullet,
+:host ::ng-deep code.dark-theme .hljs-link,
+:host ::ng-deep code.dark-theme .hljs-meta,
+:host ::ng-deep code.dark-theme .hljs-selector-id,
+:host ::ng-deep code.dark-theme .hljs-title {
+    color: #61aeee;
+}
+
+:host ::ng-deep code.dark-theme .hljs-emphasis {
+    font-style: italic;
+}
+
+:host ::ng-deep code.dark-theme .hljs-strong {
+    font-weight: bold;
+}
+
+/* 2. Light Theme */
+
+:host ::ng-deep code.light-theme {
+    background: transparent !important;
+    color: #24292e;
+}
+
+:host ::ng-deep code.light-theme .hljs-comment,
+:host ::ng-deep code.light-theme .hljs-quote {
+    color: #6a737d;
+    font-style: italic;
+}
+
+:host ::ng-deep code.light-theme .hljs-doctag,
+:host ::ng-deep code.light-theme .hljs-keyword,
+:host ::ng-deep code.light-theme .hljs-formula {
+    color: #d73a49;
+}
+
+:host ::ng-deep code.light-theme .hljs-section,
+:host ::ng-deep code.light-theme .hljs-name,
+:host ::ng-deep code.light-theme .hljs-selector-tag,
+:host ::ng-deep code.light-theme .hljs-deletion,
+:host ::ng-deep code.light-theme .hljs-subst {
+    color: #22863a;
+}
+
+:host ::ng-deep code.light-theme .hljs-literal {
+    color: #005cc5;
+}
+
+:host ::ng-deep code.light-theme .hljs-string,
+:host ::ng-deep code.light-theme .hljs-regexp,
+:host ::ng-deep code.light-theme .hljs-addition,
+:host ::ng-deep code.light-theme .hljs-attribute,
+:host ::ng-deep code.light-theme .hljs-meta-string {
+    color: #032f62;
+}
+
+:host ::ng-deep code.light-theme .hljs-class .hljs-title {
+    color: #6f42c1;
+}
+
+:host ::ng-deep code.light-theme .hljs-attr,
+:host ::ng-deep code.light-theme .hljs-variable,
+:host ::ng-deep code.light-theme .hljs-template-variable,
+:host ::ng-deep code.light-theme .hljs-type,
+:host ::ng-deep code.light-theme .hljs-selector-class,
+:host ::ng-deep code.light-theme .hljs-selector-attr,
+:host ::ng-deep code.light-theme .hljs-selector-pseudo,
+:host ::ng-deep code.light-theme .hljs-number {
+    color: #005cc5;
+}
+
+:host ::ng-deep code.light-theme .hljs-symbol,
+:host ::ng-deep code.light-theme .hljs-bullet,
+:host ::ng-deep code.light-theme .hljs-link,
+:host ::ng-deep code.light-theme .hljs-meta,
+:host ::ng-deep code.light-theme .hljs-selector-id,
+:host ::ng-deep code.light-theme .hljs-title {
+    color: #6f42c1;
+}
+
+/* =========================================
+   TIWARI JI: GEMINI / ULTRON STYLING
+   ========================================= */
+
+/* 1. Base Typography (Prose) */
+:host ::ng-deep .prose {
+    font-family: "Google Sans", "Inter", system-ui, sans-serif;
+    font-size: 16px;
+    letter-spacing: 0.01em;
+    color: #1f1f1f; /* Soft Black */
+}
+
+:host ::ng-deep .dark-prose {
+    color: #e3e3e3; /* Soft White */
+}
+
+/* 2. Headings */
+:host ::ng-deep .prose h1,
+:host ::ng-deep .prose h2,
+:host ::ng-deep .prose h3 {
+    font-weight: 500; /* Not too bold */
+    margin-top: 1em;
+    margin-bottom: 0.5em;
+}
+
+:host ::ng-deep .prose strong {
+    font-weight: 600;
+    color: #000;
+}
+:host ::ng-deep .dark-prose strong {
+    color: #fff;
+}
+
+/* 3. Lists (Gemini uses specific bullet spacing) */
+:host ::ng-deep .prose ul,
+:host ::ng-deep .prose ol {
+    margin-top: 0.5em;
+    margin-bottom: 0.5em;
+    padding-left: 1.5em;
+}
+
+:host ::ng-deep .prose li {
+    margin-bottom: 0.25em;
+    padding-left: 0.25em;
+}
+
+:host ::ng-deep .prose li::marker {
+    color: #888; /* Subtle bullets */
+}
+
+/* 4. Inline Code (The little boxes inside text) */
+:host ::ng-deep .prose :not(pre) > code {
+    background-color: var(--mat-menu-container-color); /* Light Blue-Grey */
+    color: #1f1f1f;
+    padding: 2px 6px;
+    border-radius: 6px;
+    font-family: "Roboto Mono", monospace;
+    font-size: 0.85em;
+    font-weight: 500;
+}
+
+:host ::ng-deep .dark-prose :not(pre) > code {
+    color: #e3e3e3;
+}
+
+.dark-header {
+    background: #2d2d2d;
+    color: #a0a0a0;
+}

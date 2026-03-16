@@ -1,0 +1,10 @@
+node_modules
+.git
+.env
+.vscode
+server/node_modules
+fastapi-backend/venv
+fastapi-backend/__pycache__
+# Do NOT put 'client/' here!
+client/node_modules
+client/dist
