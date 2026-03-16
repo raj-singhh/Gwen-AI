@@ -10,9 +10,9 @@ The Next-Gen Agentic AI Assistant
 
 📖 About The Project
 
-Ultron is not just a chatbot; it's a multi-modal Agentic AI system designed to reason, see, and execute tasks. Built with a modern tech stack, it leverages the speed of Groq's LPUs and the flexibility of LangChain to deliver real-time, context-aware responses.
+Gwen-AI is not just a chatbot; it's a multi-modal Agentic AI system designed to reason, see, and execute tasks. Built with a modern tech stack, it leverages the speed of Groq's LPUs and the flexibility of LangChain to deliver real-time, context-aware responses.
 
-Whether you need to analyze complex images, search the live web for up-to-date information, or solve reasoning problems, Ultron routes your request to the specialized agent best suited for the job.
+Whether you need to analyze complex images, search the live web for up-to-date information, or solve reasoning problems, Gwen-AI routes your request to the specialized agent best suited for the job.
 
 🌟 Key Features
 
@@ -71,14 +71,7 @@ Node.js (v18+)
 Python (v3.10+)
 
 Groq API Key
-
-Pinecone API Key (Optional, for RAG)
-
-1. Clone the Repository
-
-git clone [https://github.com/harsh21082004/Ultron.git](https://github.com/harsh21082004/Ultron.git)
-cd Ultron
-
+ 
 
 2. Backend Setup (FastAPI)
 
@@ -128,7 +121,7 @@ Navigate to http://localhost:4200/.
 
 📂 Project Structure
 
-Ultron/
+Gwen-AI/
 ├── frontend/             # Angular Application
 │   ├── src/app/
 │   │   ├── features/chat # Chat UI, Input, Message Rendering
@@ -141,17 +134,6 @@ Ultron/
 │   │   ├── models/       # Pydantic Models
 │   │   └── core/         # Config & Factory patterns
 └── README.md
-
-
-📸 Screenshots
-
-(Add screenshots of your application here. You can drag and drop images into GitHub issues to get a URL, then paste it here)
-
-Chat Interface
-
-Vision Analysis
-
-
 
 
 
