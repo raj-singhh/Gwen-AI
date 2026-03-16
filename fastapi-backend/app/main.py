@@ -4,6 +4,7 @@ from fastapi.middleware.cors import CORSMiddleware
 
 from .core.config import Settings, get_settings
 from .api.api_router import api_router
+
 from .models.chat_models import RootResponse
 
 # --- App Creation ---
